@@ -84,3 +84,32 @@ func (pr *ProductRepository) GetProductByID(id_product int) (*model.Product, err
 	query.Close()
 	return &product, nil
 }
+
+func (pr *ProductRepository) DeleteProduct(id_product int) (bool, error) {
+	query, err := pr.conection.Prepare("DELETE FROM produto WHERE id = $1")
+	if err != nil {
+		fmt.Println(err)
+		return false, err
+	}
+	res, err := query.Exec(id_product)
+	if err != nil {
+		fmt.Println(err)
+		query.Close()
+		return false, err
+	}
+
+	rowsAffected, err := res.RowsAffected()
+	if err != nil {
+		fmt.Println(err)
+		query.Close()
+		return false, err
+	}
+
+	query.Close()
+
+	if rowsAffected == 0 {
+		return false, nil
+	}
+
+	return true, nil
+}

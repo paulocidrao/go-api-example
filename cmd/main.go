@@ -26,5 +26,6 @@ func main() {
 	server.GET("/products", productController.GetProducts)
 	server.POST("/create/product", productController.CreateProduct)
 	server.GET("product/:id", productController.GetProductByID)
+	server.DELETE("/delete/:id", productController.DeleteProduct)
 	server.Run(":8000")
 }
