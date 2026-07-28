@@ -113,3 +113,25 @@ func (pr *ProductRepository) DeleteProduct(id_product int) (bool, error) {
 
 	return true, nil
 }
+
+func (pr *ProductRepository) UpdateProduct(product model.Product, id int) (int, error) {
+	var product_id int
+	query, err := pr.conection.Prepare(
+		"UPDATE produto " +
+			"SET name = $1, price = $2 " +
+			"WHERE id = $3 " +
+			"RETURNING id")
+
+	if err != nil {
+		fmt.Println(err)
+		return 0, err
+	}
+	err = query.QueryRow(product.Name, product.Price, id).Scan(&product_id)
+
+	if err != nil {
+		fmt.Println(err)
+		return 0, err
+	}
+	query.Close()
+	return product_id, nil
+}

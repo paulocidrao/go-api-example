@@ -49,3 +49,14 @@ func (pu *ProductUseCase) DeleteProduct(id_product int) (bool, error) {
 
 	return productDeleted, nil
 }
+
+func (pu *ProductUseCase) UpdateProduct(product model.Product, id_product int) (*model.Product, error) {
+	productId, err := pu.repository.UpdateProduct(product, id_product)
+
+	if err != nil {
+		return &model.Product{}, err
+	}
+	product.ID = productId
+
+	return &product, nil
+}
